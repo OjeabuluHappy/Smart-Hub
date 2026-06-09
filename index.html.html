@@ -1,0 +1,708 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{padding:1.5rem 0 3rem}
+
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.75rem;padding-bottom:1.25rem;border-bottom:.5px solid var(--color-border-tertiary)}
+.nav-btn{font-size:12px;padding:6px 14px;border-radius:99px;border:.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:5px}
+.nav-btn:hover{background:var(--color-background-secondary)}
+.nav-btn.on{background:#0D1B2A;color:#fff;border-color:#0D1B2A}
+
+.page{display:none}.page.on{display:block}
+
+/* ── OVERVIEW ── */
+.brand-bar{background:#0D1B2A;border-radius:var(--border-radius-lg);padding:1.5rem 1.75rem;margin-bottom:1.5rem;color:#fff}
+.brand-name{font-size:22px;font-weight:500;color:#fff;margin-bottom:4px}
+.brand-tag{font-size:13px;color:#7A9EC0;letter-spacing:.04em}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.5rem}
+.pillar{border-radius:var(--border-radius-lg);padding:1rem 1.1rem;border:.5px solid var(--color-border-tertiary);background:var(--color-background-primary);cursor:pointer;transition:border-color .15s}
+.pillar:hover{border-color:var(--color-border-primary)}
+.pillar-icon{font-size:22px;margin-bottom:8px}
+.pillar-name{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.pillar-sub{font-size:11px;color:var(--color-text-secondary);margin-top:3px;line-height:1.4}
+.pillar-rev{font-size:11px;font-weight:500;margin-top:8px;padding:2px 8px;border-radius:99px;display:inline-block}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1.5rem}
+.stat{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.75rem 1rem}
+.stat-n{font-size:20px;font-weight:500;color:var(--color-text-primary)}
+.stat-l{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+
+.principle-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:1.5rem}
+.principle{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.1rem;border-left:3px solid #185FA5}
+.p-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.p-body{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+
+/* ── CUSTOMER JOURNEY ── */
+.journey{display:flex;flex-direction:column;gap:0}
+.j-step{display:grid;grid-template-columns:44px 1fr;gap:0;position:relative}
+.j-step:not(:last-child)::after{content:'';position:absolute;left:21px;top:52px;bottom:0;width:1px;background:var(--color-border-secondary)}
+.j-num{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0;margin-top:4px;z-index:1}
+.j-card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-left:16px;margin-bottom:16px}
+.j-title{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px}
+.j-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+.j-col-head{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--color-text-tertiary);margin-bottom:4px}
+.j-item{font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;align-items:flex-start;gap:5px}
+.j-item i{font-size:12px;flex-shrink:0;margin-top:1px}
+.j-badge{font-size:10px;padding:2px 8px;border-radius:99px;font-weight:500}
+.b-blue{background:#E6F1FB;color:#0C447C}
+.b-green{background:#EAF3DE;color:#27500A}
+.b-amber{background:#FAEEDA;color:#633806}
+.b-purple{background:#EEEDFE;color:#3C3489}
+.b-teal{background:#E1F5EE;color:#085041}
+.b-coral{background:#FAECE7;color:#712B13}
+
+/* ── VERTICALS ── */
+.v-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:1.5rem}
+.v-card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.v-head{padding:1rem 1.25rem;display:flex;gap:12px;align-items:flex-start}
+.v-icon{width:40px;height:40px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.v-name{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.v-desc{font-size:12px;color:var(--color-text-secondary);margin-top:2px;line-height:1.4}
+.v-body{padding:0 1.25rem 1rem;border-top:.5px solid var(--color-border-tertiary)}
+.v-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:.5px solid var(--color-border-tertiary);font-size:12px}
+.v-row:last-child{border-bottom:none}
+.v-svc{color:var(--color-text-secondary)}
+.v-price{font-weight:500;color:var(--color-text-primary)}
+.v-rev-bar{height:4px;border-radius:2px;margin-top:10px}
+
+/* ── AI LAYER ── */
+.ai-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.5rem}
+.ai-card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.1rem}
+.ai-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ai-icon{width:32px;height:32px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;font-size:16px}
+.ai-title{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.ai-items{display:flex;flex-direction:column;gap:4px}
+.ai-item{font-size:11px;color:var(--color-text-secondary);display:flex;align-items:flex-start;gap:5px;line-height:1.4}
+.ai-item i{font-size:12px;flex-shrink:0;margin-top:1px;color:#185FA5}
+
+/* ── STAFFING ── */
+.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.5rem}
+.role-card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.1rem}
+.role-badge{font-size:10px;font-weight:500;padding:2px 8px;border-radius:99px;margin-bottom:8px;display:inline-block}
+.role-title{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px}
+.role-pay{font-size:12px;color:var(--color-text-secondary);margin-bottom:8px}
+.role-tasks{display:flex;flex-direction:column;gap:3px}
+.role-task{font-size:11px;color:var(--color-text-secondary);display:flex;align-items:flex-start;gap:5px}
+.role-task i{font-size:12px;flex-shrink:0;color:#185FA5;margin-top:1px}
+
+.standard-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:1.5rem}
+.std-card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.1rem;border-top:3px solid #0D1B2A}
+.std-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.std-items{display:flex;flex-direction:column;gap:4px}
+.std-item{font-size:12px;color:var(--color-text-secondary);display:flex;align-items:flex-start;gap:6px;line-height:1.4}
+.std-item i{font-size:13px;flex-shrink:0;color:#0D1B2A;margin-top:1px}
+
+.section-label{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--color-text-tertiary);margin:1.5rem 0 .75rem;padding-bottom:6px;border-bottom:.5px solid var(--color-border-tertiary)}
+
+.prompt-row{margin-top:1.25rem;padding-top:1.25rem;border-top:.5px solid var(--color-border-tertiary);display:flex;flex-wrap:wrap;gap:6px}
+.p-btn{font-size:12px;padding:6px 12px;border-radius:var(--border-radius-md);border:.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);cursor:pointer}
+.p-btn:hover{background:var(--color-background-secondary)}
+</style>
+
+<div class="wrap">
+<h2 class="sr-only">Complete operational structure for a premium AI-powered smart hub — four verticals, customer journey, staffing, AI layer, and service standards</h2>
+
+<div class="nav">
+  <button class="nav-btn on" onclick="go('overview',this)"><i class="ti ti-layout-dashboard" aria-hidden="true"></i>Overview</button>
+  <button class="nav-btn" onclick="go('journey',this)"><i class="ti ti-route" aria-hidden="true"></i>Customer journey</button>
+  <button class="nav-btn" onclick="go('verticals',this)"><i class="ti ti-stack-2" aria-hidden="true"></i>The four verticals</button>
+  <button class="nav-btn" onclick="go('ai',this)"><i class="ti ti-cpu" aria-hidden="true"></i>AI layer</button>
+  <button class="nav-btn" onclick="go('staffing',this)"><i class="ti ti-users" aria-hidden="true"></i>Staffing & standards</button>
+</div>
+
+<!-- ══════════ OVERVIEW ══════════ -->
+<div id="p-overview" class="page on">
+
+  <div class="brand-bar">
+    <div class="brand-name">The Smart Hub</div>
+    <div class="brand-tag">Nigeria's first AI-native services hub — government · media · digital · software</div>
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+      <span class="j-badge b-blue" style="font-size:11px">Premium environment</span>
+      <span class="j-badge b-teal" style="font-size:11px">AI-assisted delivery</span>
+      <span class="j-badge b-purple" style="font-size:11px">Zero queue friction</span>
+      <span class="j-badge b-green" style="font-size:11px">Same-day most services</span>
+      <span class="j-badge b-amber" style="font-size:11px">One roof. Everything.</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-n">4</div><div class="stat-l">Revenue verticals</div></div>
+    <div class="stat"><div class="stat-n" style="color:#185FA5">110+</div><div class="stat-l">Distinct services</div></div>
+    <div class="stat"><div class="stat-n" style="color:#3B6D11">5</div><div class="stat-l">Staff (lean launch)</div></div>
+    <div class="stat"><div class="stat-n" style="color:#854F0B">AI</div><div class="stat-l">Does 60% of the work</div></div>
+  </div>
+
+  <div class="section-label">The four pillars</div>
+  <div class="pillars">
+    <div class="pillar" onclick="go('verticals',document.querySelector('.nav-btn:nth-child(3)'))">
+      <div class="pillar-icon" style="color:#185FA5"><i class="ti ti-id-badge-2" aria-hidden="true"></i></div>
+      <div class="pillar-name">Gov & Business</div>
+      <div class="pillar-sub">NIN, CAC, tax, passports, 75+ services</div>
+      <span class="pillar-rev" style="background:#E6F1FB;color:#0C447C">High volume · daily</span>
+    </div>
+    <div class="pillar" onclick="go('verticals',document.querySelector('.nav-btn:nth-child(3)'))">
+      <div class="pillar-icon" style="color:#993C1D"><i class="ti ti-broadcast" aria-hidden="true"></i></div>
+      <div class="pillar-name">Media & Livestream</div>
+      <div class="pillar-sub">Events, church, weddings, editing</div>
+      <span class="pillar-rev" style="background:#FAECE7;color:#712B13">High value · project</span>
+    </div>
+    <div class="pillar" onclick="go('verticals',document.querySelector('.nav-btn:nth-child(3)'))">
+      <div class="pillar-icon" style="color:#534AB7"><i class="ti ti-code" aria-hidden="true"></i></div>
+      <div class="pillar-name">Software & Web Dev</div>
+      <div class="pillar-sub">Apps, websites, automation, SaaS</div>
+      <span class="pillar-rev" style="background:#EEEDFE;color:#3C3489">Premium contracts</span>
+    </div>
+    <div class="pillar" onclick="go('verticals',document.querySelector('.nav-btn:nth-child(3)'))">
+      <div class="pillar-icon" style="color:#0F6E56"><i class="ti ti-device-desktop" aria-hidden="true"></i></div>
+      <div class="pillar-name">Document & Print</div>
+      <div class="pillar-sub">Printing, scanning, laminating, binding</div>
+      <span class="pillar-rev" style="background:#E1F5EE;color:#085041">Foot traffic anchor</span>
+    </div>
+  </div>
+
+  <div class="section-label">Operating philosophy</div>
+  <div class="principle-grid">
+    <div class="principle">
+      <div class="p-title"><i class="ti ti-sparkles" style="font-size:15px;color:#185FA5" aria-hidden="true"></i>Customer walks in — not into a queue</div>
+      <div class="p-body">A greeter tablet takes their request in 60 seconds. They sit, get a drink, and an AI pre-fills their forms before any staff touches the job. They are never left wondering what is happening.</div>
+    </div>
+    <div class="principle">
+      <div class="p-title"><i class="ti ti-eye" style="font-size:15px;color:#185FA5" aria-hidden="true"></i>Full transparency at every step</div>
+      <div class="p-body">Customer-facing screen shows their form as it is being filled. They approve before anything is submitted. A WhatsApp update confirms every milestone. No surprises, no re-dos.</div>
+    </div>
+    <div class="principle">
+      <div class="p-title"><i class="ti ti-rocket" style="font-size:15px;color:#185FA5" aria-hidden="true"></i>AI handles the repetitive — staff handle the human</div>
+      <div class="p-body">Form filling, document formatting, photo cropping, file naming, receipt generation, follow-up messages — all automated. Staff spend their time on relationships, quality checks, and complex judgement calls.</div>
+    </div>
+    <div class="principle">
+      <div class="p-title"><i class="ti ti-crown" style="font-size:15px;color:#185FA5" aria-hidden="true"></i>The environment IS the brand</div>
+      <div class="p-body">Clean, quiet, air-conditioned, well-lit. Surfaces are clear. Equipment is visible and high-spec. Background music is low. The cafe looks nothing like a cybercafe. It looks like a boutique agency.</div>
+    </div>
+  </div>
+
+  <div class="prompt-row">
+    <button class="p-btn" onclick="sendPrompt('Design a name and brand identity for a premium AI-powered services hub in Nigeria')">Brand name ideas ↗</button>
+    <button class="p-btn" onclick="sendPrompt('What should the interior design of a premium smart hub cafe look like in Nigeria?')">Interior design concept ↗</button>
+    <button class="p-btn" onclick="sendPrompt('Write a one-page investor pitch for a smart hub services centre in Nigeria')">Investor pitch ↗</button>
+  </div>
+</div>
+
+<!-- ══════════ CUSTOMER JOURNEY ══════════ -->
+<div id="p-journey" class="page">
+  <div class="section-label">The premium customer experience — from first contact to follow-up</div>
+
+  <div class="journey">
+
+    <div class="j-step">
+      <div class="j-num" style="background:#E6F1FB;color:#0C447C">1</div>
+      <div class="j-card">
+        <div class="j-title">Discovery & first contact <span class="j-badge b-blue" style="margin-left:6px">Before they arrive</span></div>
+        <div class="j-row">
+          <div><div class="j-col-head">Channels</div>
+            <div class="j-item"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i>WhatsApp Business — auto-reply with service menu</div>
+            <div class="j-item"><i class="ti ti-world" aria-hidden="true"></i>Website with live booking calendar</div>
+            <div class="j-item"><i class="ti ti-brand-instagram" aria-hidden="true"></i>Instagram / TikTok showing the space & work</div>
+          </div>
+          <div><div class="j-col-head">What AI does</div>
+            <div class="j-item"><i class="ti ti-robot" aria-hidden="true"></i>AI chatbot answers service queries 24/7</div>
+            <div class="j-item"><i class="ti ti-calendar" aria-hidden="true"></i>Auto-books appointments into staff calendars</div>
+            <div class="j-item"><i class="ti ti-file-text" aria-hidden="true"></i>Sends document checklist before they arrive</div>
+          </div>
+          <div><div class="j-col-head">Customer feels</div>
+            <div class="j-item"><i class="ti ti-mood-smile" aria-hidden="true"></i>Informed — knows exactly what to bring</div>
+            <div class="j-item"><i class="ti ti-mood-smile" aria-hidden="true"></i>Reassured — sees real prices upfront</div>
+            <div class="j-item"><i class="ti ti-mood-smile" aria-hidden="true"></i>Trusted — professional before arrival</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="j-step">
+      <div class="j-num" style="background:#E1F5EE;color:#0F6E56">2</div>
+      <div class="j-card">
+        <div class="j-title">Arrival & intake <span class="j-badge b-teal" style="margin-left:6px">First 3 minutes</span></div>
+        <div class="j-row">
+          <div><div class="j-col-head">Physical experience</div>
+            <div class="j-item"><i class="ti ti-armchair" aria-hidden="true"></i>Clean, cool, branded reception area</div>
+            <div class="j-item"><i class="ti ti-device-tablet" aria-hidden="true"></i>Greeter tablet — self-service intake form</div>
+            <div class="j-item"><i class="ti ti-coffee" aria-hidden="true"></i>Complimentary water / tea while waiting</div>
+          </div>
+          <div><div class="j-col-head">What AI does</div>
+            <div class="j-item"><i class="ti ti-robot" aria-hidden="true"></i>Reads intake form — categorises service</div>
+            <div class="j-item"><i class="ti ti-file-check" aria-hidden="true"></i>Checks document completeness instantly</div>
+            <div class="j-item"><i class="ti ti-clock" aria-hidden="true"></i>Estimates time and displays it to customer</div>
+          </div>
+          <div><div class="j-col-head">Customer feels</div>
+            <div class="j-item"><i class="ti ti-mood-smile" aria-hidden="true"></i>Impressed — space looks nothing like a cafe</div>
+            <div class="j-item"><i class="ti ti-mood-smile" aria-hidden="true"></i>In control — set their own expectations</div>
+            <div class="j-item"><i class="ti ti-mood-smile" aria-hidden="true"></i>Calm — no shouting, no chaos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="j-step">
+      <div class="j-num" style="background:#EEEDFE;color:#534AB7">3</div>
+      <div class="j-card">
+        <div class="j-title">Service delivery <span class="j-badge b-purple" style="margin-left:6px">The core experience</span></div>
+        <div class="j-row">
+          <div><div class="j-col-head">What staff do</div>
+            <div class="j-item"><i class="ti ti-user-check" aria-hidden="true"></i>Review AI-pre-filled form with customer</div>
+            <div class="j-item"><i class="ti ti-eye" aria-hidden="true"></i>Show customer-facing screen at all times</div>
+            <div class="j-item"><i class="ti ti-send" aria-hidden="true"></i>Submit only after customer approval</div>
+          </div>
+          <div><div class="j-col-head">What AI does</div>
+            <div class="j-item"><i class="ti ti-robot" aria-hidden="true"></i>Pre-fills all form fields from documents</div>
+            <div class="j-item"><i class="ti ti-photo" aria-hidden="true"></i>Crops and resizes photos to spec</div>
+            <div class="j-item"><i class="ti ti-check" aria-hidden="true"></i>Validates data before submission</div>
+            <div class="j-item"><i class="ti ti-receipt" aria-hidden="true"></i>Auto-generates receipt and job record</div>
+          </div>
+          <div><div class="j-col-head">Customer feels</div>
+            <div class="j-item"><i class="ti ti-mood-smile" aria-hidden="true"></i>Seen — operator faces them, not a screen</div>
+            <div class="j-item"><i class="ti ti-mood-smile" aria-hidden="true"></i>Safe — nothing submitted without consent</div>
+            <div class="j-item"><i class="ti ti-mood-smile" aria-hidden="true"></i>Fast — AI pre-fill means no slow typing</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="j-step">
+      <div class="j-num" style="background:#FAEEDA;color:#854F0B">4</div>
+      <div class="j-card">
+        <div class="j-title">Payment & handover <span class="j-badge b-amber" style="margin-left:6px">Frictionless close</span></div>
+        <div class="j-row">
+          <div><div class="j-col-head">Payment options</div>
+            <div class="j-item"><i class="ti ti-device-mobile" aria-hidden="true"></i>POS terminal — cards, contactless</div>
+            <div class="j-item"><i class="ti ti-transfer" aria-hidden="true"></i>Bank transfer with instant confirmation</div>
+            <div class="j-item"><i class="ti ti-cash" aria-hidden="true"></i>Cash — change returned precisely</div>
+          </div>
+          <div><div class="j-col-head">What AI does</div>
+            <div class="j-item"><i class="ti ti-robot" aria-hidden="true"></i>Sends WhatsApp receipt automatically</div>
+            <div class="j-item"><i class="ti ti-folder" aria-hidden="true"></i>Archives job in customer profile</div>
+            <div class="j-item"><i class="ti ti-file-download" aria-hidden="true"></i>Delivers digital outputs by WhatsApp/email</div>
+          </div>
+          <div><div class="j-col-head">Customer feels</div>
+            <div class="j-item"><i class="ti ti-mood-smile" aria-hidden="true"></i>Confident — receipt in hand immediately</div>
+            <div class="j-item"><i class="ti ti-mood-smile" aria-hidden="true"></i>Remembered — profile saved for next visit</div>
+            <div class="j-item"><i class="ti ti-mood-smile" aria-hidden="true"></i>Valued — no rush out the door</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="j-step">
+      <div class="j-num" style="background:#EAF3DE;color:#3B6D11">5</div>
+      <div class="j-card">
+        <div class="j-title">Post-service follow-up <span class="j-badge b-green" style="margin-left:6px">The loyalty engine</span></div>
+        <div class="j-row">
+          <div><div class="j-col-head">What happens</div>
+            <div class="j-item"><i class="ti ti-bell" aria-hidden="true"></i>Status updates on pending applications</div>
+            <div class="j-item"><i class="ti ti-refresh" aria-hidden="true"></i>Annual returns / renewal reminders</div>
+            <div class="j-item"><i class="ti ti-star" aria-hidden="true"></i>Review request 24hrs after service</div>
+          </div>
+          <div><div class="j-col-head">What AI does</div>
+            <div class="j-item"><i class="ti ti-robot" aria-hidden="true"></i>Tracks portal status — alerts customer</div>
+            <div class="j-item"><i class="ti ti-calendar" aria-hidden="true"></i>Sets reminders for CAC returns, TIN filings</div>
+            <div class="j-item"><i class="ti ti-messages" aria-hidden="true"></i>Personalised check-in messages</div>
+          </div>
+          <div><div class="j-col-head">Customer feels</div>
+            <div class="j-item"><i class="ti ti-mood-smile" aria-hidden="true"></i>Cared for — not forgotten after payment</div>
+            <div class="j-item"><i class="ti ti-mood-smile" aria-hidden="true"></i>Secure — someone is watching their file</div>
+            <div class="j-item"><i class="ti ti-mood-smile" aria-hidden="true"></i>Loyal — they will not go elsewhere</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="prompt-row">
+    <button class="p-btn" onclick="sendPrompt('Design a WhatsApp Business auto-reply flow for a smart hub services centre in Nigeria')">WhatsApp flow design ↗</button>
+    <button class="p-btn" onclick="sendPrompt('Create a customer intake form for a premium AI services centre — what fields should it collect?')">Intake form design ↗</button>
+  </div>
+</div>
+
+<!-- ══════════ VERTICALS ══════════ -->
+<div id="p-verticals" class="page">
+  <div class="section-label">Revenue architecture — four verticals, one roof</div>
+
+  <div class="v-grid">
+
+    <div class="v-card">
+      <div class="v-head">
+        <div class="v-icon" style="background:#E6F1FB;color:#185FA5"><i class="ti ti-id-badge-2" aria-hidden="true"></i></div>
+        <div>
+          <div class="v-name">Government & business services</div>
+          <div class="v-desc">Walk-in volume, recurring compliance work, anchor foot traffic</div>
+          <div style="display:flex;gap:4px;margin-top:5px;flex-wrap:wrap">
+            <span class="j-badge b-blue">Daily revenue</span>
+            <span class="j-badge b-green">75+ services</span>
+          </div>
+        </div>
+      </div>
+      <div class="v-body">
+        <div class="v-row"><span class="v-svc">NIN / BVN / PVC registration</span><span class="v-price">₦500–₦2,500</span></div>
+        <div class="v-row"><span class="v-svc">CAC business registration</span><span class="v-price">₦5k–₦20k + govt</span></div>
+        <div class="v-row"><span class="v-svc">Passport applications</span><span class="v-price">₦3k + govt fee</span></div>
+        <div class="v-row"><span class="v-svc">TIN / VAT / Tax filing</span><span class="v-price">₦1,500–₦10,000</span></div>
+        <div class="v-row"><span class="v-svc">JAMB / WAEC / NECO</span><span class="v-price">₦1,500–₦2,000 + govt</span></div>
+        <div class="v-row"><span class="v-svc">Agent banking (POS)</span><span class="v-price">Passive per-transaction</span></div>
+        <div class="v-rev-bar" style="background:#E6F1FB"><div style="width:85%;height:100%;background:#185FA5;border-radius:2px"></div></div>
+        <div style="font-size:11px;color:var(--color-text-tertiary);margin-top:4px">Volume driver — 85% of daily customer visits</div>
+      </div>
+    </div>
+
+    <div class="v-card">
+      <div class="v-head">
+        <div class="v-icon" style="background:#FAECE7;color:#993C1D"><i class="ti ti-broadcast" aria-hidden="true"></i></div>
+        <div>
+          <div class="v-name">Media, livestream & production</div>
+          <div class="v-desc">Project-based, high-ticket, recurring church & event contracts</div>
+          <div style="display:flex;gap:4px;margin-top:5px;flex-wrap:wrap">
+            <span class="j-badge b-coral">High margin</span>
+            <span class="j-badge b-amber">Retainer potential</span>
+          </div>
+        </div>
+      </div>
+      <div class="v-body">
+        <div class="v-row"><span class="v-svc">Church / event livestream</span><span class="v-price">₦80k–₦200k/mo</span></div>
+        <div class="v-row"><span class="v-svc">Wedding / social coverage</span><span class="v-price">₦200k–₦2.5M</span></div>
+        <div class="v-row"><span class="v-svc">Corporate event production</span><span class="v-price">₦150k–₦1.2M</span></div>
+        <div class="v-row"><span class="v-svc">Video editing (all types)</span><span class="v-price">₦5k–₦600k</span></div>
+        <div class="v-row"><span class="v-svc">Content creator retainer</span><span class="v-price">₦100k–₦300k/mo</span></div>
+        <div class="v-row"><span class="v-svc">Studio hire (per session)</span><span class="v-price">₦15k–₦120k</span></div>
+        <div class="v-rev-bar" style="background:#FAECE7"><div style="width:60%;height:100%;background:#993C1D;border-radius:2px"></div></div>
+        <div style="font-size:11px;color:var(--color-text-tertiary);margin-top:4px">Margin driver — fewer jobs, much larger tickets</div>
+      </div>
+    </div>
+
+    <div class="v-card">
+      <div class="v-head">
+        <div class="v-icon" style="background:#EEEDFE;color:#534AB7"><i class="ti ti-code" aria-hidden="true"></i></div>
+        <div>
+          <div class="v-name">Software & web development</div>
+          <div class="v-desc">Websites, apps, automation, custom software for SMEs and individuals</div>
+          <div style="display:flex;gap:4px;margin-top:5px;flex-wrap:wrap">
+            <span class="j-badge b-purple">Premium clients</span>
+            <span class="j-badge b-blue">Recurring SaaS</span>
+          </div>
+        </div>
+      </div>
+      <div class="v-body">
+        <div class="v-row"><span class="v-svc">Business website (AI-assisted)</span><span class="v-price">₦80k–₦300k</span></div>
+        <div class="v-row"><span class="v-svc">E-commerce store setup</span><span class="v-price">₦150k–₦500k</span></div>
+        <div class="v-row"><span class="v-svc">Mobile app (MVP)</span><span class="v-price">₦300k–₦2M</span></div>
+        <div class="v-row"><span class="v-svc">WhatsApp bot / automation</span><span class="v-price">₦50k–₦200k</span></div>
+        <div class="v-row"><span class="v-svc">Business process automation</span><span class="v-price">₦100k–₦500k</span></div>
+        <div class="v-row"><span class="v-svc">Website hosting & maintenance</span><span class="v-price">₦15k–₦50k/mo</span></div>
+        <div class="v-rev-bar" style="background:#EEEDFE"><div style="width:40%;height:100%;background:#534AB7;border-radius:2px"></div></div>
+        <div style="font-size:11px;color:var(--color-text-tertiary);margin-top:4px">Growth driver — builds recurring MRR over time</div>
+      </div>
+    </div>
+
+    <div class="v-card">
+      <div class="v-head">
+        <div class="v-icon" style="background:#E1F5EE;color:#0F6E56"><i class="ti ti-printer" aria-hidden="true"></i></div>
+        <div>
+          <div class="v-name">Document & print services</div>
+          <div class="v-desc">Instant-gratification services, supports all other verticals</div>
+          <div style="display:flex;gap:4px;margin-top:5px;flex-wrap:wrap">
+            <span class="j-badge b-teal">Foot traffic</span>
+            <span class="j-badge b-green">Daily cash flow</span>
+          </div>
+        </div>
+      </div>
+      <div class="v-body">
+        <div class="v-row"><span class="v-svc">Printing B&W / colour</span><span class="v-price">₦30–₦300/page</span></div>
+        <div class="v-row"><span class="v-svc">Scanning / copying</span><span class="v-price">₦50–₦120/page</span></div>
+        <div class="v-row"><span class="v-svc">Passport photos</span><span class="v-price">₦300–₦500</span></div>
+        <div class="v-row"><span class="v-svc">CV / resume creation</span><span class="v-price">₦2,000–₦5,000</span></div>
+        <div class="v-row"><span class="v-svc">Binding / laminating</span><span class="v-price">₦200–₦800</span></div>
+        <div class="v-row"><span class="v-svc">Business card design + print</span><span class="v-price">₦3,500–₦8,000</span></div>
+        <div class="v-rev-bar" style="background:#E1F5EE"><div style="width:70%;height:100%;background:#0F6E56;border-radius:2px"></div></div>
+        <div style="font-size:11px;color:var(--color-text-tertiary);margin-top:4px">Anchor — brings people in, other verticals upsell them</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-label">How the verticals cross-sell each other</div>
+  <div class="principle-grid">
+    <div class="principle" style="border-left-color:#185FA5">
+      <div class="p-title">Gov client → business services</div>
+      <div class="p-body">Customer comes for NIN enrollment. Staff notices they run a business. Upsell: CAC registration, TIN, WhatsApp bot, business website. One walk-in becomes a ₦500k+ client.</div>
+    </div>
+    <div class="principle" style="border-left-color:#993C1D">
+      <div class="p-title">Wedding → media → web</div>
+      <div class="p-body">Wedding shoot client needs a website for their new business. Church livestream client needs an app for members. Every media client is a potential tech client.</div>
+    </div>
+    <div class="principle" style="border-left-color:#534AB7">
+      <div class="p-title">Web client → ongoing retainer</div>
+      <div class="p-body">Website built → hosting contract → WhatsApp bot → monthly social content. A ₦150k website becomes ₦30k/month recurring. Stack retainers like this across 10 clients.</div>
+    </div>
+    <div class="principle" style="border-left-color:#0F6E56">
+      <div class="p-title">Print client → everything else</div>
+      <div class="p-body">Person comes to print a document. Staff asks what they need it for. The answer opens the door to registrations, editing, or web work. Print is the low-barrier entry to the full suite.</div>
+    </div>
+  </div>
+
+  <div class="prompt-row">
+    <button class="p-btn" onclick="sendPrompt('Design a service menu and pricing sheet for a software and web development vertical inside a smart hub in Nigeria')">Software & web services list ↗</button>
+    <button class="p-btn" onclick="sendPrompt('How do I structure a retainer contract for website hosting and maintenance in Nigeria?')">Retainer contract template ↗</button>
+  </div>
+</div>
+
+<!-- ══════════ AI LAYER ══════════ -->
+<div id="p-ai" class="page">
+  <div class="section-label">The AI operating layer — what runs automatically so staff focus on people</div>
+
+  <div class="ai-grid">
+
+    <div class="ai-card">
+      <div class="ai-head"><div class="ai-icon" style="background:#E6F1FB;color:#185FA5"><i class="ti ti-robot" aria-hidden="true"></i></div><div class="ai-title">Front desk AI</div></div>
+      <div class="ai-items">
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>WhatsApp chatbot handles enquiries 24/7</div>
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>Auto-books appointments into staff calendar</div>
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>Sends document checklist before customer arrives</div>
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>Intake form reads request and routes to correct staff</div>
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>Greets customer by name if returning</div>
+      </div>
+    </div>
+
+    <div class="ai-card">
+      <div class="ai-head"><div class="ai-icon" style="background:#E1F5EE;color:#0F6E56"><i class="ti ti-file-text" aria-hidden="true"></i></div><div class="ai-title">Document AI</div></div>
+      <div class="ai-items">
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>OCR extracts data from uploaded ID scans</div>
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>Pre-fills government portal forms from extracted data</div>
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>Auto-resizes photos to agency spec (35×45mm, etc)</div>
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>Validates data before submission — catches errors</div>
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>Formats CVs, project papers, business plans</div>
+      </div>
+    </div>
+
+    <div class="ai-card">
+      <div class="ai-head"><div class="ai-icon" style="background:#EEEDFE;color:#534AB7"><i class="ti ti-device-camera-video" aria-hidden="true"></i></div><div class="ai-title">Media AI</div></div>
+      <div class="ai-items">
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>Auto-cuts sermon highlight reels same day</div>
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>Generates captions and subtitles instantly</div>
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>Repurposes long video to Reels, Shorts, TikTok</div>
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>AI colour grading in DaVinci Resolve</div>
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>Stream overlays, lower-thirds, graphics auto-generated</div>
+      </div>
+    </div>
+
+    <div class="ai-card">
+      <div class="ai-head"><div class="ai-icon" style="background:#FAEEDA;color:#854F0B"><i class="ti ti-code" aria-hidden="true"></i></div><div class="ai-title">Dev AI</div></div>
+      <div class="ai-items">
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>AI writes 70–80% of website code from brief</div>
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>Generates copy, bios, service descriptions</div>
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>Debugs and refactors client codebases</div>
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>Builds WhatsApp bots and automations</div>
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>Creates proposal decks and technical documents</div>
+      </div>
+    </div>
+
+    <div class="ai-card">
+      <div class="ai-head"><div class="ai-icon" style="background:#FAECE7;color:#993C1D"><i class="ti ti-receipt" aria-hidden="true"></i></div><div class="ai-title">Admin AI</div></div>
+      <div class="ai-items">
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>Auto-generates receipts and invoices</div>
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>Tracks jobs and sends status WhatsApp updates</div>
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>CAC annual returns reminders to all registered clients</div>
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>Monthly revenue summary report auto-generated</div>
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>Low-stock alerts for print consumables</div>
+      </div>
+    </div>
+
+    <div class="ai-card">
+      <div class="ai-head"><div class="ai-icon" style="background:#EAF3DE;color:#3B6D11"><i class="ti ti-chart-bar" aria-hidden="true"></i></div><div class="ai-title">Business intelligence AI</div></div>
+      <div class="ai-items">
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>Identifies highest-revenue services each week</div>
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>Flags clients overdue for follow-up</div>
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>Suggests upsells based on customer history</div>
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>Tracks competitor pricing via web search</div>
+        <div class="ai-item"><i class="ti ti-check" aria-hidden="true"></i>Weekly owner brief: what worked, what to fix</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-label">Recommended software stack</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.5rem">
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.75rem 1rem">
+      <div style="font-size:11px;font-weight:500;color:var(--color-text-tertiary);margin-bottom:4px">AI core</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.6">Claude / ChatGPT for forms & docs<br>Gemini for document reading<br>Notion AI for admin</div>
+    </div>
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.75rem 1rem">
+      <div style="font-size:11px;font-weight:500;color:var(--color-text-tertiary);margin-bottom:4px">Media production</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.6">DaVinci Resolve (editing)<br>OBS Studio (streaming)<br>Descript + Opus Clip (AI cuts)</div>
+    </div>
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.75rem 1rem">
+      <div style="font-size:11px;font-weight:500;color:var(--color-text-tertiary);margin-bottom:4px">Comms & ops</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.6">WhatsApp Business API<br>Google Workspace<br>Calendly + Trello / Notion</div>
+    </div>
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.75rem 1rem">
+      <div style="font-size:11px;font-weight:500;color:var(--color-text-tertiary);margin-bottom:4px">Payments & POS</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.6">Moniepoint / OPay POS<br>Flutterwave / Paystack online<br>Receipts via Wave or Zoho</div>
+    </div>
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.75rem 1rem">
+      <div style="font-size:11px;font-weight:500;color:var(--color-text-tertiary);margin-bottom:4px">Web & dev</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.6">Claude Code / Cursor for dev<br>Webflow / WordPress for sites<br>Vercel / Netlify for hosting</div>
+    </div>
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.75rem 1rem">
+      <div style="font-size:11px;font-weight:500;color:var(--color-text-tertiary);margin-bottom:4px">Design</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.6">Canva Pro (marketing)<br>Adobe Photoshop / Lightroom<br>Figma (UI/UX for web clients)</div>
+    </div>
+  </div>
+
+  <div class="prompt-row">
+    <button class="p-btn" onclick="sendPrompt('Build me a WhatsApp Business auto-reply bot flow for a smart hub that handles government services, media, and web development enquiries')">Build WhatsApp bot flow ↗</button>
+    <button class="p-btn" onclick="sendPrompt('What are the best AI tools to pre-fill Nigerian government portal forms automatically in 2025?')">AI form automation tools ↗</button>
+  </div>
+</div>
+
+<!-- ══════════ STAFFING ══════════ -->
+<div id="p-staffing" class="page">
+  <div class="section-label">Lean launch team — 5 people, AI covers the rest</div>
+
+  <div class="role-grid">
+
+    <div class="role-card">
+      <span class="role-badge" style="background:#0D1B2A;color:#fff">Founder / director</span>
+      <div class="role-title">Hub director</div>
+      <div class="role-pay" style="color:var(--color-text-secondary)">Owner — draws from profit</div>
+      <div class="role-tasks">
+        <div class="role-task"><i class="ti ti-check" aria-hidden="true"></i>Overall business strategy and client relationships</div>
+        <div class="role-task"><i class="ti ti-check" aria-hidden="true"></i>Corporate, media, and software client acquisition</div>
+        <div class="role-task"><i class="ti ti-check" aria-hidden="true"></i>Oversees quality and AI tool management</div>
+        <div class="role-task"><i class="ti ti-check" aria-hidden="true"></i>Financial controls and growth decisions</div>
+      </div>
+    </div>
+
+    <div class="role-card">
+      <span class="role-badge" style="background:#E6F1FB;color:#0C447C">Full-time</span>
+      <div class="role-title">Senior services operator</div>
+      <div class="role-pay">₦60,000–₦100,000/mo</div>
+      <div class="role-tasks">
+        <div class="role-task"><i class="ti ti-check" aria-hidden="true"></i>Leads all government and business registrations</div>
+        <div class="role-task"><i class="ti ti-check" aria-hidden="true"></i>Handles complex cases, escalations, accreditations</div>
+        <div class="role-task"><i class="ti ti-check" aria-hidden="true"></i>Trains junior operators on AI-assisted workflows</div>
+        <div class="role-task"><i class="ti ti-check" aria-hidden="true"></i>Manages client records and follow-up system</div>
+      </div>
+    </div>
+
+    <div class="role-card">
+      <span class="role-badge" style="background:#E1F5EE;color:#085041">Full-time</span>
+      <div class="role-title">Media & production lead</div>
+      <div class="role-pay">₦80,000–₦150,000/mo</div>
+      <div class="role-tasks">
+        <div class="role-task"><i class="ti ti-check" aria-hidden="true"></i>Operates all livestream and studio sessions</div>
+        <div class="role-task"><i class="ti ti-check" aria-hidden="true"></i>Leads video editing and post-production</div>
+        <div class="role-task"><i class="ti ti-check" aria-hidden="true"></i>Manages camera, audio, and lighting equipment</div>
+        <div class="role-task"><i class="ti ti-check" aria-hidden="true"></i>Church and event client account management</div>
+      </div>
+    </div>
+
+    <div class="role-card">
+      <span class="role-badge" style="background:#EEEDFE;color:#3C3489">Full-time</span>
+      <div class="role-title">Web & software developer</div>
+      <div class="role-pay">₦100,000–₦200,000/mo</div>
+      <div class="role-tasks">
+        <div class="role-task"><i class="ti ti-check" aria-hidden="true"></i>Delivers all web and app development projects</div>
+        <div class="role-task"><i class="ti ti-check" aria-hidden="true"></i>Builds WhatsApp bots and business automations</div>
+        <div class="role-task"><i class="ti ti-check" aria-hidden="true"></i>Manages hosting, domains, and maintenance retainers</div>
+        <div class="role-task"><i class="ti ti-check" aria-hidden="true"></i>Works with AI coding tools to 3× output speed</div>
+      </div>
+    </div>
+
+    <div class="role-card">
+      <span class="role-badge" style="background:#EAF3DE;color:#27500A">Part-time / flex</span>
+      <div class="role-title">Front desk & print operator</div>
+      <div class="role-pay">₦35,000–₦55,000/mo</div>
+      <div class="role-tasks">
+        <div class="role-task"><i class="ti ti-check" aria-hidden="true"></i>Manages walk-in customer intake and printing</div>
+        <div class="role-task"><i class="ti ti-check" aria-hidden="true"></i>Operates scanners, laminators, binding equipment</div>
+        <div class="role-task"><i class="ti ti-check" aria-hidden="true"></i>Handles POS payments and receipts</div>
+        <div class="role-task"><i class="ti ti-check" aria-hidden="true"></i>Maintains the customer waiting experience</div>
+      </div>
+    </div>
+
+    <div class="role-card" style="border:.5px dashed var(--color-border-secondary)">
+      <span class="role-badge" style="background:#F1EFE8;color:#444441">Scale-up hire</span>
+      <div class="role-title">Second media operator</div>
+      <div class="role-pay">Add when media revenue hits ₦500k/mo</div>
+      <div class="role-tasks">
+        <div class="role-task"><i class="ti ti-check" aria-hidden="true"></i>Handles overflow weddings and events</div>
+        <div class="role-task"><i class="ti ti-check" aria-hidden="true"></i>Takes over editing backlog</div>
+        <div class="role-task"><i class="ti ti-check" aria-hidden="true"></i>Manages outdoor and on-location shoots</div>
+        <div class="role-task"><i class="ti ti-check" aria-hidden="true"></i>Becomes drone operator specialist</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-label">Non-negotiable service standards — the excellence code</div>
+  <div class="standard-grid">
+    <div class="std-card">
+      <div class="std-title"><i class="ti ti-clock" style="font-size:15px" aria-hidden="true"></i>Speed standards</div>
+      <div class="std-items">
+        <div class="std-item"><i class="ti ti-arrow-right" aria-hidden="true"></i>Customer acknowledged within 60 seconds of entering</div>
+        <div class="std-item"><i class="ti ti-arrow-right" aria-hidden="true"></i>Intake form completed in under 3 minutes</div>
+        <div class="std-item"><i class="ti ti-arrow-right" aria-hidden="true"></i>Simple print jobs delivered while customer waits</div>
+        <div class="std-item"><i class="ti ti-arrow-right" aria-hidden="true"></i>Same-day delivery on all standard registrations</div>
+        <div class="std-item"><i class="ti ti-arrow-right" aria-hidden="true"></i>WhatsApp status update within 2 hours of any change</div>
+        <div class="std-item"><i class="ti ti-arrow-right" aria-hidden="true"></i>Church same-day highlight reel delivered by midnight</div>
+      </div>
+    </div>
+    <div class="std-card">
+      <div class="std-title"><i class="ti ti-eye" style="font-size:15px" aria-hidden="true"></i>Transparency standards</div>
+      <div class="std-items">
+        <div class="std-item"><i class="ti ti-arrow-right" aria-hidden="true"></i>Price quoted before any work begins — no surprises</div>
+        <div class="std-item"><i class="ti ti-arrow-right" aria-hidden="true"></i>Customer sees their form on the facing screen at all times</div>
+        <div class="std-item"><i class="ti ti-arrow-right" aria-hidden="true"></i>Nothing submitted without explicit customer approval</div>
+        <div class="std-item"><i class="ti ti-arrow-right" aria-hidden="true"></i>Govt fees clearly separated from service fees on receipt</div>
+        <div class="std-item"><i class="ti ti-arrow-right" aria-hidden="true"></i>If a portal is down, customer is told immediately</div>
+        <div class="std-item"><i class="ti ti-arrow-right" aria-hidden="true"></i>All documents returned or securely archived — never lost</div>
+      </div>
+    </div>
+    <div class="std-card">
+      <div class="std-title"><i class="ti ti-home" style="font-size:15px" aria-hidden="true"></i>Environment standards</div>
+      <div class="std-items">
+        <div class="std-item"><i class="ti ti-arrow-right" aria-hidden="true"></i>Air-conditioned at all times — no excuses</div>
+        <div class="std-item"><i class="ti ti-arrow-right" aria-hidden="true"></i>Surfaces clean and clear — no clutter visible to customers</div>
+        <div class="std-item"><i class="ti ti-arrow-right" aria-hidden="true"></i>All equipment operational before opening — tested daily</div>
+        <div class="std-item"><i class="ti ti-arrow-right" aria-hidden="true"></i>Staff in uniform or consistent smart-casual dress</div>
+        <div class="std-item"><i class="ti ti-arrow-right" aria-hidden="true"></i>Background music at low, non-distracting volume</div>
+        <div class="std-item"><i class="ti ti-arrow-right" aria-hidden="true"></i>No personal phone calls in customer-facing areas</div>
+      </div>
+    </div>
+    <div class="std-card">
+      <div class="std-title"><i class="ti ti-heart" style="font-size:15px" aria-hidden="true"></i>Relationship standards</div>
+      <div class="std-items">
+        <div class="std-item"><i class="ti ti-arrow-right" aria-hidden="true"></i>Every returning customer addressed by name</div>
+        <div class="std-item"><i class="ti ti-arrow-right" aria-hidden="true"></i>Staff ask "is there anything else you need?" before close</div>
+        <div class="std-item"><i class="ti ti-arrow-right" aria-hidden="true"></i>Follow-up WhatsApp 24 hours after any project delivery</div>
+        <div class="std-item"><i class="ti ti-arrow-right" aria-hidden="true"></i>Complaints resolved within 24 hours — escalate to director</div>
+        <div class="std-item"><i class="ti ti-arrow-right" aria-hidden="true"></i>Referral reward: ₦500–₦2,000 credit per successful referral</div>
+        <div class="std-item"><i class="ti ti-arrow-right" aria-hidden="true"></i>No customer leaves confused — full explanation always given</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prompt-row">
+    <button class="p-btn" onclick="sendPrompt('Write a staff handbook for a premium smart hub services centre in Nigeria — covering conduct, AI tool usage, and customer experience standards')">Staff handbook draft ↗</button>
+    <button class="p-btn" onclick="sendPrompt('Design an employee onboarding checklist for a smart hub operator role handling government registrations in Nigeria')">Onboarding checklist ↗</button>
+    <button class="p-btn" onclick="sendPrompt('What KPIs should I track for a smart hub services business in Nigeria?')">KPIs to track ↗</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+function go(id, btn) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('on'));
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+  if (btn) btn.classList.add('on');
+  document.getElementById('p-' + id).classList.add('on');
+}
+</script>
